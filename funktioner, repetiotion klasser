@@ -1,0 +1,68 @@
+"""
+def __name__ == "__main__":
+    name = input("Vad heter du? ")
+    welcome_user(name)
+def welcome_user(name):
+    print(f"Välkommen {name}!")
+
+
+def check_temperature(temperature):
+    if temperature < 18:
+        return "För kallt"
+    elif temperature <= 25:
+        return "Normal temperatur"
+    return "För varmt"
+temperature = float(input("Ange temperaturen: "))
+print(check_temperature(temperature))
+"""
+
+def calculate_current(voltage, resistance):
+    if resistance == 0:
+        raise ValueError("Motståndet kan inte vara noll.")
+    return voltage / resistance
+
+
+def calculate_voltage(resistance, current):
+    return resistance * current
+
+
+def calculate_resistance(voltage, current):
+    if current == 0:
+        raise ValueError("Strömmen kan inte vara noll.")
+    return voltage / current
+
+
+if __name__ == "__main__":
+    while True:
+        print("\nVälj beräkning:")
+        print("1. Spänning (U = R × I)")
+        print("2. Ström (I = U / R)")
+        print("3. Resistans (R = U / I)")
+        print("0. Avsluta")
+        choice = input("Ditt val: ")
+
+        if choice == "0":
+            break
+        elif choice == "1":
+            resistance = float(input("Ange resistans (ohm): "))
+            current = float(input("Ange ström (ampere): "))
+            result = calculate_voltage(resistance, current)
+            print(f"Spänning: {result} V")
+        elif choice == "2":
+            voltage = float(input("Ange spänning (volt): "))
+            resistance = float(input("Ange resistans (ohm): "))
+            try:
+                result = calculate_current(voltage, resistance)
+                print(f"Ström: {result} A")
+            except ValueError as error:
+                print(error)
+        elif choice == "3":
+            voltage = float(input("Ange spänning (volt): "))
+            current = float(input("Ange ström (ampere): "))
+            try:
+                result = calculate_resistance(voltage, current)
+                print(f"Resistans: {result} ohm")
+            except ValueError as error:
+                print(error)
+        else:
+            print("Ogiltigt val. Försök igen.")
